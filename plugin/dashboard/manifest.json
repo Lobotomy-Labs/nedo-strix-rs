@@ -1,0 +1,31 @@
+{
+  "name": "nedo",
+  "label": "NeDO",
+  "description": "Run the NeDO GPU cloth and soft-body solver checks (info, parity, profile, bench) on this machine's Vulkan GPU",
+  "icon": "Cpu",
+  "version": "0.1.0",
+  "tab": {
+    "path": "/nedo"
+  },
+  "sidebar": {
+    "group": "tools",
+    "category": "analysis",
+    "icon": "chip",
+    "label": "NeDO",
+    "panel": "right",
+    "order": 86
+  },
+  "entry": "dist/index.js",
+  "api": "plugin_api.py",
+  "auto": {
+    "description": "Run NeDO GPU cloth solver info, parity, profile and bench on the local Vulkan GPU",
+    "intent": "does the NeDO cloth solver run on this GPU, how fast is it",
+    "always": false,
+    "triggers": [
+      "nedo",
+      "cloth solver",
+      "neural deformable optimizer",
+      "vulkan cooperative matrix"
+    ]
+  }
+}

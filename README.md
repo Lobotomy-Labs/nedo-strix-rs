@@ -1,3 +1,20 @@
+# nedo-strix-rs (Hermes stack part)
+
+Private packaging of [jethac/nedo-strix](https://github.com/jethac/nedo-strix) (Apache-2.0, solver
+code unchanged) for Hermes: a `nedo` plugin (`/nedo`, `hermes nedo`, dashboard page `/nedo`, desktop
+NeDO row), a skill, `install.sh` and tests. Credits in `CREDITS.md`; this machine's run in
+`RESULTS.md` (RTX 3060 Ti, wmma tier, parity PASS, 16 tests green).
+
+**What / why.** `nedo-cli info|parity|profile|bench` prints the real adapter, tier, parity verdict
+and timings. The plugin never reports a result the binary did not print.
+
+**Install.** `./install.sh` (needs Rust + a Vulkan driver). **Health.**
+`nedo-cli parity` prints `PARITY PASS`; `python3 -m unittest discover -s tests -p 'test_plugin.py'`.
+
+**Deps.** none inside the stack. Upstream README follows unchanged.
+
+---
+
 # nedo-strix
 
 Standalone **Apache-2.0** Rust + Vulkan/`wgpu` implementation of **Neural Deformable Optimizer (NeDO)** (Zhou, Zhou, Cao, Macklin, Chen, 2026), engineered for **AMD Strix Halo (RDNA 3.5 / Radeon 8060S, 128 GB unified LPDDR5X)** and cross-vendor modern GPUs.

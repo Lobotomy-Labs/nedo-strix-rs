@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "name": "nedo-strix-rs",
+  "tagline": "Run the NeDO GPU cloth and soft-body solver (Rust + Vulkan/wgpu) on this machine, check numerical parity, profile and benchmark it from Hermes.",
+  "what_it_is": "Packaging of the Apache-2.0 nedo-strix solver (upstream jethac/nedo-strix, unchanged solver code) as a Hermes stack part: the Rust `nedo-cli` binary (info, parity, profile, bench), a Hermes plugin `nedo` (slash /nedo, `hermes nedo`, POST /api/plugins/nedo/run, dashboard page /nedo, native desktop page + NeDO sidebar row, auto triggers), a skill engineering/nedo, install.sh and Python tests that cover the silent failures (missing binary, no GPU adapter, timeout, parity that exits 0 without PARITY PASS). RESULTS.md records the run on an RTX 3060 Ti.",
+  "why_it_exists": "A GPU solver is only useful if a user can tell whether it runs on their hardware and whether it is right. The part gives one command and one page that print the real adapter, compute tier, parity verdict and timings, and refuses to turn a missing GPU or a failed parity run into a green result.",
+  "who_uses_it": [
+    "Hermes operators checking GPU cloth simulation support",
+    "the nedo plugin and skill",
+    "game-dev and 3d-print profiles that need a cloth/soft-body solver"
+  ],
+  "inputs": [
+    "subcommand info|parity|profile|bench and optional --steps 1..200 (bench)",
+    "a Vulkan GPU driver; NEDO_FORCE_F16=1 / NEDO_FORCE_F32=1 force a lower compute tier"
+  ],
+  "outputs": [
+    "nedo-cli text output (adapter, tier, parity errors, per-stage ms, ms/step per workload)",
+    "plugin route /api/plugins/nedo/run JSON {command, output, args}; 503 + install hint when the binary is missing"
+  ],
+  "interfaces": {
+    "cli": [
+      "nedo-cli info",
+      "nedo-cli parity",
+      "nedo-cli profile",
+      "nedo-cli bench [--steps N]"
+    ],
+    "http": [],
+    "plugins": [
+      "Hermes plugin nedo: slash /nedo info|parity|profile|bench [--steps N], CLI hermes nedo, dashboard page /nedo, native desktop page + NeDO sidebar row",
+      "POST /api/plugins/nedo/run"
+    ]
+  },
+  "health_check": "nedo-cli parity | grep 'PARITY PASS' && python3 -m unittest discover -s tests -p 'test_plugin.py'",
+  "install": "./install.sh",
+  "depends_on": [],
+  "used_by": [
+    "Hermes plugin nedo",
+    "skill engineering/nedo"
+  ],
+  "license": "Apache-2.0",
+  "repo": "https://github.com/Hermes-cli-rs/nedo-strix-rs"
+}

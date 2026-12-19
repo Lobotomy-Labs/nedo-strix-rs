@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  plugin:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install script syntax
+        run: sh -n install.sh
+      - name: Plugin tests (no GPU needed)
+        run: |
+          pip install fastapi
+          python3 -m unittest discover -s tests -p 'test_plugin.py' -v
+      - name: Plugin manifests parse
+        run: |
+          python3 -c "import json;json.load(open('plugin/dashboard/manifest.json'));json.load(open('stack-part.json'))"
+  rust-build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - uses: Swatinem/rust-cache@v2
+      # GPU tests (cargo test) need a Vulkan adapter, which hosted runners lack: build only.
+      - name: Release build
+        run: cargo build --release --locked -p nedo-cli
