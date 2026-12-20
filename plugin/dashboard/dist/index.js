@@ -1,10 +1,10 @@
 /* nedo dashboard page (/nedo): run info, parity, profile or bench and show the real nedo-cli output.
- * Plain IIFE using the Hermes web dashboard SDK. Calls POST /api/plugins/nedo/run; every line of
+ * Plain IIFE using the Lobotomy Labs web dashboard SDK. Calls POST /api/plugins/nedo/run; every line of
  * output comes from the Rust `nedo-cli` binary.
  */
 (function () {
-  var SDK = window.__HERMES_PLUGIN_SDK__;
-  if (!SDK || !window.__HERMES_PLUGINS__) return;
+  var SDK = window.__LOBOTOMY_PLUGIN_SDK__;
+  if (!SDK || !window.__LOBOTOMY_PLUGINS__) return;
   var React = SDK.React;
   var useState = SDK.hooks.useState;
   var h = React.createElement;
@@ -64,5 +64,5 @@
     );
   }
 
-  window.__HERMES_PLUGINS__.register("nedo", NedoPage);
+  window.__LOBOTOMY_PLUGINS__.register("nedo", NedoPage);
 })();

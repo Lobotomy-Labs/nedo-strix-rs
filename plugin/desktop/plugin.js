@@ -1,7 +1,7 @@
-// NeDO — native Hermes Desktop plugin.
+// NeDO — native Lobotomy Labs Desktop plugin.
 // Plain ESM, no build step. Backend: plugin_api.py route under /api/plugins/nedo via ctx.rest.
 // Registers a main page (/nedo), a sidebar row labelled "NeDO", and a palette command.
-import { ROUTES_AREA, SIDEBAR_NAV_AREA, PALETTE_AREA, host } from '@hermes/plugin-sdk'
+import { ROUTES_AREA, SIDEBAR_NAV_AREA, PALETTE_AREA, host } from '@lobotomy/plugin-sdk'
 import { useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 

@@ -1,4 +1,4 @@
-"""Python unit tests for the nedo Hermes plugin (logic, slash command, route).
+"""Python unit tests for the nedo Lobotomy Labs plugin (logic, slash command, route).
 
 Run with: python3 -m unittest discover -s tests -p 'test_plugin.py' -v
 No GPU needed: a temp fake binary stands in for nedo-cli, so the silent-failure cases (missing

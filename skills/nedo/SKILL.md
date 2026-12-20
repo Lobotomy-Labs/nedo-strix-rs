@@ -5,9 +5,9 @@ version: 1.0.0
 author: nedo-strix-rs contributors
 license: Apache-2.0
 metadata:
-  hermes:
+  lobotomy:
     tags: [nedo, gpu, vulkan, cloth, solver, benchmark]
-    related_skills: [hermes-agent]
+    related_skills: [lobotomy-agent]
 ---
 
 # nedo - GPU cloth and soft-body solver checks
@@ -28,7 +28,7 @@ metadata:
 - `nedo-cli parity` - 3-step numerical parity against the PyTorch reference.
 - `nedo-cli profile` - per-stage GPU timings.
 - `nedo-cli bench --steps N` - eight workloads (45.4K-triangle cloth, volumetric tets, 150K-vertex couture).
-- Hermes: slash `/nedo info|parity|profile|bench [--steps N]`, dashboard page `/nedo`, desktop NeDO row.
+- Lobotomy Labs: slash `/nedo info|parity|profile|bench [--steps N]`, dashboard page `/nedo`, desktop NeDO row.
 - Force a lower tier for comparison: `NEDO_FORCE_F16=1` or `NEDO_FORCE_F32=1`.
 
 ## Measured here

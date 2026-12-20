@@ -1,9 +1,9 @@
-"""nedo Hermes plugin: run the NeDO GPU solver checks and report the real output.
+"""nedo Lobotomy Labs plugin: run the NeDO GPU solver checks and report the real output.
 
 Surfaces:
 
 * slash command ``/nedo info|parity|profile|bench [--steps N]``
-* CLI subcommand ``hermes nedo ...`` (passthrough to the Rust binary ``nedo-cli``)
+* CLI subcommand ``lobotomy nedo ...`` (passthrough to the Rust binary ``nedo-cli``)
 * dashboard route ``POST /api/plugins/nedo/run {command, steps?}`` in ``dashboard/plugin_api.py``
 * dashboard page ``/nedo`` and native desktop page with a sidebar entry labelled *NeDO*.
 

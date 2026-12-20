@@ -1,7 +1,7 @@
 # nedo-strix-rs (Lobotomy stack part)
 
 Private packaging of [jethac/nedo-strix](https://github.com/jethac/nedo-strix) (Apache-2.0, solver
-code unchanged) for Hermes: a `nedo` plugin (`/nedo`, `hermes nedo`, dashboard page `/nedo`, desktop
+code unchanged) for Lobotomy Labs: a `nedo` plugin (`/nedo`, `lobotomy nedo`, dashboard page `/nedo`, desktop
 NeDO row), a skill, `install.sh` and tests. Credits in `CREDITS.md`; this machine's run in
 `RESULTS.md` (RTX 3060 Ti, wmma tier, parity PASS, 16 tests green).
 
@@ -76,18 +76,18 @@ Everything is Rust: one binary per job, egui for GUIs, no Python/Node runtimes i
 
 | Part | Role |
 |---|---|
-| [hermes-powerkit](https://github.com/Lobotomy-Labs/hermes-powerkit) | setup and control plane |
-| [littlebit-hermes-rs](https://github.com/Lobotomy-Labs/littlebit-hermes-rs) | local skill runtime and tiny models |
+| [lobotomy-powerkit](https://github.com/Lobotomy-Labs/lobotomy-powerkit) | setup and control plane |
+| [littlebit-lobotomy-rs](https://github.com/Lobotomy-Labs/littlebit-lobotomy-rs) | local skill runtime and tiny models |
 | [lobby-multiplayer-rs](https://github.com/Lobotomy-Labs/lobby-multiplayer-rs) | multi-agent build board and group council |
 | [free-council-rs](https://github.com/Lobotomy-Labs/free-council-rs) | free LLM tracker, key page and councils |
 | [lobby-hub-rs](https://github.com/Lobotomy-Labs/lobby-hub-rs) | group-question HTTP hub |
-| [hermes-tui-rs](https://github.com/Lobotomy-Labs/hermes-tui-rs) | terminal front-end |
+| [lobotomy-tui-rs](https://github.com/Lobotomy-Labs/lobotomy-tui-rs) | terminal front-end |
 | [researcher-loop-rs](https://github.com/Lobotomy-Labs/researcher-loop-rs) | free research worker feeding LittleBit |
 | [audit-agent-rs](https://github.com/Lobotomy-Labs/audit-agent-rs) | repo and stack audit CLI |
 | [powerkit-android](https://github.com/Lobotomy-Labs/powerkit-android) | one-click hub and Android app |
 | [bot-avatars-rs](https://github.com/Lobotomy-Labs/bot-avatars-rs) | procedural + realistic-anime avatar generator |
 | [platform-dev-rs](https://github.com/Lobotomy-Labs/platform-dev-rs) | multi-platform dev, emulation and phone CLI + skills + plugin |
-| [config-ref-rs](https://github.com/Lobotomy-Labs/config-ref-rs) | agent CLI (Claude Code) config interop and inspector |
+| [config-ref-rs](https://github.com/Lobotomy-Labs/config-ref-rs) | agent CLI config interop and inspector |
 | [license-guard-rs](https://github.com/Lobotomy-Labs/license-guard-rs) | licence policy check and licence-writing CLI + skill |
 | [host-exec-rs](https://github.com/Lobotomy-Labs/host-exec-rs) | token-gated loopback host-command bridge |
 | [agent-cli-rs](https://github.com/Lobotomy-Labs/agent-cli-rs) | clean-room agentic coding CLI |
@@ -96,11 +96,11 @@ Everything is Rust: one binary per job, egui for GUIs, no Python/Node runtimes i
 | secure-tree-rs | repo inventory, git-bundle backup, restore proof, encrypted single-repo snapshot and GitHub hardening CLI + skill |
 | ciphersphere-rs | encrypted messaging core: identities, sealed envelopes, encrypted group state, local blind relay |
 | ballast-rs | investor toolkit: measured strategies, portfolio sizing and drift, bootstrap projections, risk quiz, live quotes |
-| jarvis-vr-rs | voice assistant core, VR client protocol hub and installable WebXR app for Hermes |
+| jarvis-vr-rs | voice assistant core, VR client protocol hub and installable WebXR app for Lobotomy Labs |
 | demiurge-rs | Demiurge studio core (Rust): requests, kinds, measured gate, pricing, catalogue, storefront serve/export, egui floor window |
 | announce-rs | release announcer for X and LinkedIn |
 | oldpy-rs | parity smoke test |
-| hermes-port-rs | port a machine's prior AI setup into Hermes — scan, plan, safe apply, Rust rebuild plans |
+| lobotomy-port-rs | port a machine's prior AI setup into Lobotomy Labs — scan, plan, safe apply, Rust rebuild plans |
 | [artbridge-rs](https://github.com/Lobotomy-Labs/artbridge-rs) | bridge and control client for 19 installed design apps |
 | [token-spend-rs](https://github.com/Lobotomy-Labs/token-spend-rs) | token cost and spend analysis |
 | [errfix-rs](https://github.com/Lobotomy-Labs/errfix-rs) | report errors and fix them |
@@ -108,8 +108,8 @@ Everything is Rust: one binary per job, egui for GUIs, no Python/Node runtimes i
 | [lane-router-rs](https://github.com/Lobotomy-Labs/lane-router-rs) | lane router: work category -> model chain, reasoning effort, fallback and picker |
 | [dag-run-rs](https://github.com/Lobotomy-Labs/dag-run-rs) | DAG node runs: goal -> graph of nodes, parallel ready nodes, write-scope isolation, repair and verify |
 | [skill-router-rs](https://github.com/Lobotomy-Labs/skill-router-rs) | skill router: index the shared skill library and route a task to the expert skills that fit |
-| [hermes-parity-rs](https://github.com/Lobotomy-Labs/hermes-parity-rs) | parity agent group: capability snapshot, parity matrix across every Hermes version, per-version builder agents, check/build/release, timer |
-| [hermes-backup-rs](https://github.com/Lobotomy-Labs/hermes-backup-rs) | profile backup, verify and restore |
+| [lobotomy-parity-rs](https://github.com/Lobotomy-Labs/lobotomy-parity-rs) | parity agent group: capability snapshot, parity matrix across every Lobotomy Labs version, per-version builder agents, check/build/release, timer |
+| [lobotomy-backup-rs](https://github.com/Lobotomy-Labs/lobotomy-backup-rs) | profile backup, verify and restore |
 | [skill-review-rs](https://github.com/Lobotomy-Labs/skill-review-rs) | skill revision review, approve, rollback, protect |
 | [gateway-trust-rs](https://github.com/Lobotomy-Labs/gateway-trust-rs) | gateway TLS pinning and credential hygiene audit |
 | [context-meter-rs](https://github.com/Lobotomy-Labs/context-meter-rs) | chat context usage estimate and compaction planner |

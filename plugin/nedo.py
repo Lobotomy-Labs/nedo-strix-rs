@@ -1,4 +1,4 @@
-"""Logic for the nedo Hermes plugin: thin wrapper over the Rust `nedo-cli` binary.
+"""Logic for the nedo Lobotomy Labs plugin: thin wrapper over the Rust `nedo-cli` binary.
 
 Every subprocess call uses an argv list (never a shell) and only the four fixed subcommands.
 Every function returns ``{"ok": True, "data": ...}`` or ``{"ok": False, "error": ..., "hint": ...}``
